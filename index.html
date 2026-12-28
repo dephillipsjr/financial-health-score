@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Health Score | Perspective Partnering</title>
+<meta name="description" content="20 questions, about 4 minutes. Score your business's financial health across cash, profitability, reporting, planning and growth readiness.">
+<meta property="og:title" content="Financial Health Score | Perspective Partnering">
+<meta property="og:description" content="20 questions, about 4 minutes. See where your business's finances are strong and where they're exposed.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#292b40;
+    --navy-raised:#32354d;
+    --green:#3dff40;
+    --green-shade:#2ac92c;
+    --blue:#5c6e91;
+    --blue-shade:#3d5378;
+    --gray:#a2b6b8;
+    --gray-shade:#6b8299;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--navy);
+    color:var(--white);
+    font-family:Calibri,Carlito,"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px;
+    line-height:1.5;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 48px}
+  header.site{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:20px 0;border-bottom:1px solid var(--blue-shade);
+  }
+  .brand{font-weight:700;letter-spacing:.12em;font-size:14px;color:var(--white);text-decoration:none}
+  .brand span{color:var(--green)}
+  .site a.call{color:var(--gray);font-size:15px;text-decoration:none;white-space:nowrap}
+  .site a.call:hover{color:var(--green)}
+
+  h1{font-size:40px;line-height:1.1;margin:40px 0 12px;font-weight:700}
+  h2{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:700}
+  h3{font-size:19px;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 16px}
+  .lede{font-size:21px;color:var(--gray)}
+  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 8px}
+  .muted{color:var(--gray)}
+  .small{font-size:15px}
+
+  .facts{list-style:none;padding:0;margin:24px 0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .facts li{background:var(--navy-raised);border:1px solid var(--blue-shade);border-radius:8px;padding:14px 10px;text-align:center}
+  .facts b{display:block;font-size:24px;color:var(--green);line-height:1.1}
+  .facts span{font-size:14px;color:var(--gray)}
+
+  button,.btn{
+    font:inherit;font-weight:700;cursor:pointer;border-radius:8px;
+    padding:15px 26px;border:2px solid var(--green);
+    background:var(--green);color:var(--navy);text-decoration:none;display:inline-block;text-align:center;
+  }
+  button:hover,.btn:hover{background:var(--green-shade);border-color:var(--green-shade)}
+  button:focus-visible,.btn:focus-visible,label.opt:focus-within{outline:3px solid var(--white);outline-offset:2px}
+  button[disabled]{background:transparent;color:var(--gray-shade);border-color:var(--blue-shade);cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--gray);border-color:var(--blue-shade)}
+  button.ghost:hover{color:var(--white);border-color:var(--gray)}
+  button.link{background:none;border:0;padding:0;color:var(--gray);text-decoration:underline;font-weight:400}
+  button.link:hover{color:var(--white);background:none}
+
+  .progress{margin:28px 0 24px}
+  .progress .row{display:flex;justify-content:space-between;font-size:15px;color:var(--gray);margin-bottom:8px}
+  .bar{height:6px;background:var(--blue-shade);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s ease}
+
+  fieldset{border:1px solid var(--blue-shade);background:var(--navy-raised);border-radius:10px;padding:18px;margin:0 0 14px}
+  legend{float:left;width:100%;padding:0;margin:0 0 14px;font-size:19px;line-height:1.35}
+  .opts{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  label.opt{
+    position:relative;display:block;text-align:center;padding:12px 6px;border-radius:8px;
+    border:2px solid var(--blue);color:var(--white);cursor:pointer;font-weight:700;user-select:none;
+  }
+  label.opt:hover{border-color:var(--gray)}
+  label.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  label.opt.on{background:var(--green);border-color:var(--green);color:var(--navy)}
+
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .nav .hint{font-size:15px;color:var(--gray);margin:10px 0 0;text-align:right}
+
+  .scorecard{display:flex;align-items:center;gap:22px;margin:28px 0 8px}
+  .ring{flex:0 0 140px;width:140px;height:140px;position:relative}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .num b{font-size:46px;line-height:1}
+  .ring .num span{font-size:14px;color:var(--gray)}
+
+  .areas{margin:28px 0}
+  .area{margin-bottom:14px}
+  .area .row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+  .area .row span:last-child{color:var(--gray)}
+  .area .bar{height:10px;border-radius:5px}
+
+  .card{border:1px solid var(--blue-shade);background:var(--navy-raised);border-radius:10px;padding:18px;margin-bottom:14px}
+  .card p:last-child{margin-bottom:0}
+  .card .step{color:var(--gray)}
+  .card .step b{color:var(--green);font-weight:700}
+
+  .cta{border:2px solid var(--green);border-radius:10px;padding:24px 20px;margin:32px 0 20px}
+  .cta .sig{font-size:15px;color:var(--gray);margin-top:16px;margin-bottom:0}
+
+  footer{border-top:1px solid var(--blue-shade);margin-top:40px;padding-top:18px;font-size:14px;color:var(--gray-shade)}
+  footer a{color:var(--gray)}
+  [hidden]{display:none !important}
+
+  @media (max-width:480px){
+    body{font-size:17px}
+    h1{font-size:32px;margin-top:28px}
+    .lede{font-size:19px}
+    .scorecard{flex-direction:column;align-items:flex-start;gap:14px}
+    .site a.call{display:none}
+    button,.btn{padding:14px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){.bar i,.ring circle{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="brand" href="https://www.perspectivepartnering.com">PERSPECTIVE <span>PARTNERING</span></a>
+    <a class="call" href="https://calendly.com/lphillips-perspectivepartnering/30min" target="_blank" rel="noopener">Book a call</a>
+  </header>
+
+  <!-- INTRO -->
+  <main id="intro">
+    <h1>Financial Health Score</h1>
+    <p class="lede">See where your business's finances are strong and where they're exposed.</p>
+    <ul class="facts">
+      <li><b>20</b><span>questions</span></li>
+      <li><b>4 min</b><span>to finish</span></li>
+      <li><b>0&ndash;100</b><span>score</span></li>
+    </ul>
+    <p>You'll rate 20 statements across five areas: cash, profitability, reporting, planning, and growth and capital. At the end you get an overall score, a score for each area, and the two places to look first.</p>
+    <p class="muted">Answer for how things run today, not how you'd like them to run. No email is needed, and your answers stay in your browser.</p>
+    <p style="margin-top:26px"><button id="start" type="button">Start</button></p>
+  </main>
+
+  <!-- QUIZ -->
+  <main id="quiz" hidden>
+    <div class="progress">
+      <div class="row"><span id="stepLabel"></span><span id="countLabel"></span></div>
+      <div class="bar"><i id="progressFill"></i></div>
+    </div>
+    <p class="eyebrow" id="areaEyebrow"></p>
+    <h2 id="areaTitle" tabindex="-1"></h2>
+    <p class="muted" id="areaBlurb"></p>
+    <form id="questions" novalidate></form>
+    <div class="nav">
+      <button class="ghost" id="back" type="button">Back</button>
+      <button id="next" type="button" disabled>Next</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </main>
+
+  <!-- RESULTS -->
+  <main id="results" hidden>
+    <p class="eyebrow" style="margin-top:32px">Your Financial Health Score</p>
+    <div class="scorecard">
+      <div class="ring" role="img" aria-labelledby="scoreNum">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#3d5378" stroke-width="10"/>
+          <circle id="ringArc" cx="60" cy="60" r="54" fill="none" stroke="#3dff40" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="339.292"
+                  style="transition:stroke-dashoffset .8s ease"/>
+        </svg>
+        <div class="num"><b id="scoreNum">0</b><span>out of 100</span></div>
+      </div>
+      <div>
+        <h2 id="bandTitle" tabindex="-1"></h2>
+        <p class="muted" id="bandText" style="margin:0"></p>
+      </div>
+    </div>
+
+    <div class="areas" id="areaBars"></div>
+
+    <h2 id="focusHeading" style="margin-bottom:14px">Where to look first</h2>
+    <div id="focus"></div>
+
+    <div class="cta">
+      <h2>Talk through your score</h2>
+      <p>Book a free 30-minute call. I'll go through your results with you and tell you what I'd look at first in your business.</p>
+      <a class="btn" href="https://calendly.com/lphillips-perspectivepartnering/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
+      <p class="sig">Lane Phillips, Managing Principal<br>Perspective Partnering &middot; Fractional CFO and strategic financial advisory</p>
+    </div>
+
+    <p class="small muted">This score comes from your own answers. It is a starting point, not a review of your financial statements.</p>
+    <p><button class="link" id="retake" type="button">Start over</button></p>
+  </main>
+
+  <footer>
+    &copy; <span id="year">2026</span> Perspective Partnering LLC &middot; Roswell, GA &middot;
+    <a href="https://www.perspectivepartnering.com">perspectivepartnering.com</a> &middot;
+    <a href="mailto:lphillips@perspectivepartnering.com">lphillips@perspectivepartnering.com</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var CHOICES = [
+    {label:"No",     points:0},
+    {label:"Partly", points:1},
+    {label:"Yes",    points:2}
+  ];
+
+  var AREAS = [
+    {
+      title:"Cash",
+      blurb:"Whether you can see what's coming, not just what's in the account today.",
+      statements:[
+        "I know roughly how much cash the business will have 90 days from now.",
+        "We update a cash flow forecast at least once a month.",
+        "I know how many days it takes, on average, to collect from customers.",
+        "We have a cash reserve or credit line big enough to cover a slow quarter."
+      ],
+      means:"Profitable businesses still run short of cash when nobody is looking ahead.",
+      step:"Build a 13-week cash forecast and update it every week."
+    },
+    {
+      title:"Profitability",
+      blurb:"Whether you know what actually makes money.",
+      statements:[
+        "I know our gross margin and how it has moved over the last 12 months.",
+        "I know which customers, services or products earn the most profit, not just the most revenue.",
+        "Our prices are set from cost and margin data, not from gut feel or what competitors charge.",
+        "When the P&L shows a profit, I can explain where that cash went."
+      ],
+      means:"Revenue is coming in, but you can't yet see which part of it is paying.",
+      step:"Break out gross margin by service line or customer group for the last 12 months."
+    },
+    {
+      title:"Reporting",
+      blurb:"Whether the numbers arrive on time and can be trusted.",
+      statements:[
+        "I have financial statements in hand within 15 days of month-end.",
+        "I review a balance sheet every month, not just a P&L.",
+        "I trust the numbers enough to make decisions from them without double-checking.",
+        "We track a short list of key metrics and I look at them at least monthly."
+      ],
+      means:"When numbers are late or shaky, decisions get made on instinct.",
+      step:"Set a month-end close deadline and a one-page report you read every month."
+    },
+    {
+      title:"Planning",
+      blurb:"Whether there's a plan to measure the business against.",
+      statements:[
+        "We have a written budget or forecast for the next 12 months.",
+        "We compare actual results to that plan every month and act on the gaps.",
+        "Before a major hire, purchase or lease, we model what it does to cash and profit.",
+        "We've worked out what happens to the business if revenue drops 20%."
+      ],
+      means:"Without a plan to compare against, a good month and a bad month look alike until it's late to react.",
+      step:"Write a simple 12-month forecast and review actual versus plan each month."
+    },
+    {
+      title:"Growth and capital",
+      blurb:"Whether the business is ready for a lender, an investor, or a buyer.",
+      statements:[
+        "I know how much growth the business can pay for itself before it needs outside money.",
+        "If our bank asked for current financials, we could send clean ones within a week.",
+        "My own pay from the business is planned, not whatever is left over.",
+        "If a buyer or investor asked for three years of financials, we could hand them over with confidence."
+      ],
+      means:"Borrowing, raising money and selling all depend on numbers an outsider can trust.",
+      step:"Work out how much growth current cash can support, and get three years of statements in order."
+    }
+  ];
+
+  var BANDS = [
+    {min:80, title:"Strong footing",
+     text:"Most of the financial basics are in place and working. The gains from here come from tightening the weaker areas below and planning further ahead."},
+    {min:60, title:"Solid, with blind spots",
+     text:"You have real structure in some areas and gaps in others. Gaps like these tend to surface at a bad moment: a big hire, a slow quarter, a lender's request."},
+    {min:40, title:"Running on instinct",
+     text:"The business is being steered more by experience and the bank balance than by financial data. That holds up until the business gets bigger or something changes fast."},
+    {min:0,  title:"Exposed",
+     text:"Important financial information is missing or arrives too late to use. The first fixes are basic, and they pay off quickly."}
+  ];
+
+  var answers = AREAS.map(function(a){ return a.statements.map(function(){ return null; }); });
+  var step = 0;
+  var $ = function(id){ return document.getElementById(id); };
+
+  $("year").textContent = new Date().getFullYear();
+
+  function show(id){
+    ["intro","quiz","results"].forEach(function(s){ $(s).hidden = (s !== id); });
+    window.scrollTo(0,0);
+  }
+
+  function answeredCount(){
+    var n = 0;
+    answers.forEach(function(a){ a.forEach(function(v){ if(v !== null) n++; }); });
+    return n;
+  }
+
+  function renderStep(){
+    var area = AREAS[step];
+    $("stepLabel").textContent = "Section " + (step+1) + " of " + AREAS.length;
+    $("areaEyebrow").textContent = "Section " + (step+1);
+    $("areaTitle").textContent = area.title;
+    $("areaBlurb").textContent = area.blurb;
+
+    var form = $("questions");
+    form.innerHTML = "";
+    area.statements.forEach(function(text, qi){
+      var fs = document.createElement("fieldset");
+      var lg = document.createElement("legend");
+      lg.textContent = text;
+      fs.appendChild(lg);
+      var opts = document.createElement("div");
+      opts.className = "opts";
+      CHOICES.forEach(function(c, ci){
+        var label = document.createElement("label");
+        label.className = "opt" + (answers[step][qi] === ci ? " on" : "");
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = "q" + step + "_" + qi;
+        input.value = ci;
+        input.checked = answers[step][qi] === ci;
+        input.addEventListener("change", function(){
+          answers[step][qi] = ci;
+          Array.prototype.forEach.call(opts.children, function(l, i){
+            l.classList.toggle("on", i === ci);
+          });
+          updateNav();
+        });
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(c.label));
+        opts.appendChild(label);
+      });
+      fs.appendChild(opts);
+      form.appendChild(fs);
+    });
+
+    $("back").textContent = step === 0 ? "Back to start" : "Back";
+    $("next").textContent = step === AREAS.length - 1 ? "See my score" : "Next";
+    updateNav();
+    window.scrollTo(0,0);
+    $("areaTitle").focus({preventScroll:true});
+  }
+
+  function updateNav(){
+    var total = AREAS.length * AREAS[0].statements.length;
+    var done = answeredCount();
+    $("countLabel").textContent = done + " of " + total + " answered";
+    $("progressFill").style.width = (done / total * 100) + "%";
+    var left = answers[step].filter(function(v){ return v === null; }).length;
+    $("next").disabled = left > 0;
+    $("hint").textContent = left > 0 ? left + (left === 1 ? " statement" : " statements") + " left in this section" : "";
+  }
+
+  function areaScore(i){
+    var pts = answers[i].reduce(function(s, v){ return s + CHOICES[v].points; }, 0);
+    return Math.round(pts * 100 / (answers[i].length * 2));
+  }
+
+  function renderResults(){
+    var scores = AREAS.map(function(_, i){ return areaScore(i); });
+    var allPts = 0, maxPts = 0;
+    answers.forEach(function(a){ a.forEach(function(v){ allPts += CHOICES[v].points; maxPts += 2; }); });
+    var total = Math.round(allPts * 100 / maxPts);
+
+    $("scoreNum").textContent = total;
+    var band = BANDS.filter(function(b){ return total >= b.min; })[0];
+    $("bandTitle").textContent = band.title;
+    $("bandText").textContent = band.text;
+
+    var bars = $("areaBars");
+    bars.innerHTML = "";
+    AREAS.forEach(function(a, i){
+      var d = document.createElement("div");
+      d.className = "area";
+      d.innerHTML = '<div class="row"><span></span><span></span></div><div class="bar"><i></i></div>';
+      d.querySelector(".row span").textContent = a.title;
+      d.querySelector(".row span:last-child").textContent = scores[i] + " / 100";
+      bars.appendChild(d);
+      setTimeout(function(){ d.querySelector("i").style.width = scores[i] + "%"; }, 60);
+    });
+
+    var order = AREAS.map(function(_, i){ return i; })
+      .filter(function(i){ return scores[i] < 100; })
+      .sort(function(a, b){ return scores[a] - scores[b] || a - b; })
+      .slice(0, 2);
+
+    var focus = $("focus");
+    focus.innerHTML = "";
+    if(order.length === 0){
+      $("focusHeading").textContent = "No weak areas showed up";
+      var c = document.createElement("div");
+      c.className = "card";
+      c.innerHTML = "<p>You answered yes to every statement. The next test is whether the actual numbers agree, which is what a review of your financial statements would show.</p>";
+      focus.appendChild(c);
+    } else {
+      $("focusHeading").textContent = "Where to look first";
+      order.forEach(function(i){
+        var a = AREAS[i];
+        var c = document.createElement("div");
+        c.className = "card";
+        var h = document.createElement("h3");
+        h.textContent = a.title + " (" + scores[i] + " / 100)";
+        var p1 = document.createElement("p");
+        p1.textContent = a.means;
+        var p2 = document.createElement("p");
+        p2.className = "step";
+        p2.innerHTML = "<b>First step:</b> ";
+        p2.appendChild(document.createTextNode(a.step));
+        c.appendChild(h); c.appendChild(p1); c.appendChild(p2);
+        focus.appendChild(c);
+      });
+    }
+
+    show("results");
+    setTimeout(function(){
+      $("ringArc").style.strokeDashoffset = (339.292 * (1 - total / 100)).toFixed(3);
+    }, 60);
+    $("bandTitle").focus({preventScroll:true});
+  }
+
+  $("start").addEventListener("click", function(){ step = 0; show("quiz"); renderStep(); });
+  $("back").addEventListener("click", function(){
+    if(step === 0){ show("intro"); } else { step--; renderStep(); }
+  });
+  $("next").addEventListener("click", function(){
+    if(step < AREAS.length - 1){ step++; renderStep(); } else { renderResults(); }
+  });
+  $("retake").addEventListener("click", function(){
+    answers = AREAS.map(function(a){ return a.statements.map(function(){ return null; }); });
+    step = 0;
+    $("ringArc").style.strokeDashoffset = "339.292";
+    show("intro");
+  });
+})();
+</script>
+</body>
+</html>
